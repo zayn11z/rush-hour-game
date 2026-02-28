@@ -1,0 +1,59 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+      {
+        "label": "Stop Program",
+        "type": "shell",
+        "command": "bash",
+        "args": [
+          "-c",
+          "pkill -f game || echo 'No previous instance of the program is running.'"
+        ]
+      },
+      {
+        "label": "Clear Terminal",
+        "type": "shell",
+        "command": "bash",
+        "args": ["-c", "clear"]
+      },
+      {
+        "label": "Save All Files",
+        "type": "shell",
+        "command": "echo",
+        "args": ["Saving all files..."],
+        "problemMatcher": [],
+        "runOptions": {
+          "runOn": "default"
+        }
+      },
+      {
+        "label": "Build and Run",
+        "type": "shell",
+        "command": "bash",
+        "args": [
+          "-c",
+          "make && ./game || echo 'Execution failed. Check if the executable exists and is correct.'"
+        ],
+        "problemMatcher": [],
+        "group": {
+          "kind": "build",
+          "isDefault": true
+        }
+      },
+      {
+        "label": "Save, Build, and Run",
+        "dependsOrder": "sequence",
+        "dependsOn": [
+          "Stop Program",
+          "Clear Terminal",
+          "Save All Files",
+          "Build and Run"
+        ],
+        "problemMatcher": [],
+        "group": {
+          "kind": "build",
+          "isDefault": true
+        }
+      }
+    ]
+  }
